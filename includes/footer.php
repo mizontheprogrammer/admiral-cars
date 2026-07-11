@@ -1,0 +1,2 @@
+<footer class="footer py-4 mt-auto"><div class="container"><small>Admirals Group · “This website is for educational purposes only and is a requirement for our final project.”</small></div></footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
+<script>window.setTimeout(function(){document.querySelectorAll('.alert-success').forEach(function(notification){notification.classList.remove('show');window.setTimeout(function(){notification.remove();},200);});},5000);</script>

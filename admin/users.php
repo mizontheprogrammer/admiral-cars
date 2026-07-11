@@ -1,0 +1,14 @@
+<?php
+require_once __DIR__.'/../includes/functions.php'; require_once __DIR__.'/../config/database.php'; require_admin();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $name=trim($_POST['name']??''); $email=filter_var($_POST['email']??'',FILTER_VALIDATE_EMAIL); $password=$_POST['password']??'';
+  if ($name && $email && strlen($password)>=8) { try { $pdo->prepare("INSERT INTO users(full_name,email,password_hash,address,contact_number,role,email_verified_at) VALUES(?,?,?,'Admiral Motors Office','N/A','admin',NOW())")->execute([$name,$email,password_hash($password,PASSWORD_DEFAULT)]); audit($pdo,(int)current_user()['user_id'],'Added admin user','user',(int)$pdo->lastInsertId(),$email); flash('success','Admin user added successfully.'); } catch(PDOException) { flash('danger','That email address is already in use.'); } } else flash('danger','Enter a name, valid email, and password with at least 8 characters.');
+  redirect('users.php');
+}
+$admins=$pdo->query("SELECT user_id,full_name,email,account_status,created_at FROM users WHERE role='admin' ORDER BY user_id DESC")->fetchAll();
+$root='../';$pageTitle='Admin Users | Admiral Motors';require __DIR__.'/../includes/header.php';
+?>
+<main class="section-pad soft"><div class="container"><span class="eyebrow">Seller portal</span><h1 class="section-title">Admin user management</h1><p class="text-secondary">Create, update, activate, or deactivate administrator accounts.</p><?php show_flash(); ?>
+<div class="row g-4"><div class="col-lg-4"><form class="summary-card" method="post"><h2 class="h5 fw-bold">Add administrator</h2><label class="form-label mt-3">Full name</label><input required name="name" class="form-control"><label class="form-label mt-3">Email address</label><input required name="email" type="email" class="form-control"><label class="form-label mt-3">Temporary password</label><input required name="password" type="password" minlength="8" class="form-control"><button class="btn btn-navy w-100 mt-4">Add admin user</button></form></div>
+<div class="col-lg-8"><div class="summary-card table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Name</th><th>Email</th><th>Status</th><th></th></tr></thead><tbody><?php foreach($admins as $admin): ?><tr><td class="fw-semibold"><?=e($admin['full_name'])?></td><td><?=e($admin['email'])?></td><td><span class="badge <?=$admin['account_status']==='active'?'badge-soft':'text-bg-secondary'?>"><?=e($admin['account_status'])?></span></td><td><a class="btn btn-sm btn-outline-navy" href="edit_user.php?id=<?=(int)$admin['user_id']?>">Edit</a></td></tr><?php endforeach; ?></tbody></table></div></div></div>
+<div class="mt-4"><a class="btn btn-outline-navy" href="dashboard.php">Back to dashboard</a></div></div></main><?php require __DIR__.'/../includes/footer.php'; ?>
