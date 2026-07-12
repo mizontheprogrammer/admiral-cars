@@ -6,7 +6,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 require_once __DIR__.'/../vendor/autoload.php';
 
-function send_verification_email(string $email, string $name, string $url): bool
+function send_verification_email(string $email, string $name, string $url, string $accountType = 'customer'): bool
 {
     $configPath = __DIR__.'/../config/mail.local.php';
     if (!is_file($configPath)) {
@@ -46,10 +46,11 @@ function send_verification_email(string $email, string $name, string $url): bool
 
         $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
         $safeUrl = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+        $safeAccountType = htmlspecialchars($accountType, ENT_QUOTES, 'UTF-8');
         $mail->Body = '<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#152238">'
             .'<h1 style="color:#0b1f3a">Welcome to Admiral Motors</h1>'
             .'<p>Hello '.$safeName.',</p>'
-            .'<p>Click the button below to verify your customer account:</p>'
+            .'<p>Click the button below to verify your '.$safeAccountType.' account:</p>'
             .'<p style="margin:30px 0"><a href="'.$safeUrl.'" target="_blank" '
             .'style="display:inline-block;background:#0b1f3a;color:#ffffff;text-decoration:none;'
             .'font-weight:bold;padding:14px 24px;border-radius:6px">Verify my email</a></p>'

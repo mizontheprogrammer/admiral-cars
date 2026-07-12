@@ -26,7 +26,7 @@ $root='../'; $pageTitle='About | Admiral Motors'; require __DIR__.'/../includes/
     <div class="col-lg-6"><span class="eyebrow">Our collection</span><h2 class="section-title">Made for every kind of enthusiast.</h2><p class="text-secondary">From agile sports coupes to refined grand tourers, the Admiral Motors collection celebrates different expressions of performance.</p><div class="row mt-4"><div class="col-6"><strong class="about-number">10</strong><span class="d-block text-secondary">Featured cars</span></div><div class="col-6"><strong class="about-number">2</strong><span class="d-block text-secondary">Performance categories</span></div></div></div>
   </div></div></section>
 
-  <section class="team-section section-pad"><div class="container"><div class="text-center mb-5"><span class="eyebrow text-white">The Admirals</span><h2 class="section-title text-white">Meet the project team.</h2><p class="text-white-50 mb-0">The group behind Admiral Motors.</p></div><div class="row g-4 justify-content-center">
+  <section class="team-section section-pad"><div class="container"><div class="text-center mb-5"><span class="eyebrow text-white">The Admirals</span><h2 class="section-title text-white">Meet the project team.</h2><p class="text-white-50 mb-0">The people behind Admiral Motors.</p></div><div class="row g-4 justify-content-center">
     <?php foreach (['Eugene Matilac','Arjay Mendoza','Misha Recente','Zyon Ronquillo'] as $member): ?><div class="col-sm-6 col-lg-3"><div class="team-card"><div class="team-initial"><?= e(strtoupper($member[0])) ?></div><h3><?= e($member) ?></h3><p>Admirals Group Member</p></div></div><?php endforeach; ?>
   </div></div></section>
 
