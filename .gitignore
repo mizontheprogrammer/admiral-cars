@@ -1,6 +1,7 @@
 # Local configuration and user uploads
 /uploads/*
 !/uploads/.gitkeep
+/config/mail.local.php
 
 # Editor and operating-system files
 .vscode/
